@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Бас-шпаргалки</title><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Бас"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#111113"><link rel="stylesheet" href="fonts.css"><style id="css">
+/* VOICE stage tool: read at arm's length under bad light, no decoration
+   IDEA a gig songbook taped to a mic stand: setlist strip, one song per screen
+   PICTURE the chart itself, chords in red over the words, section labels as inverted tags
+   COLOUR and TYPE paper white / club black, one red for chords, amber for cues; Unbounded titles, Plex Mono chart, Onest UI
+   LAYOUT sticky setlist on top, chart in the middle, thumb bar at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfa,#111113);--ink:light-dark(#151416,#eeebe4);--mute:light-dark(#67646c,#9d99a3);--line:light-dark(#e2e0e5,#2b2930);--panel:light-dark(#fff,#1b1a1f);--chord:light-dark(#cf1408,#ff5b48);--cue:light-dark(#6e4400,#ffd36a);--cuebg:light-dark(#fff0c7,#2d2510);--fs:20px;--ui:"Onest",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--disp:"Unbounded","Onest",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ui);overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;font-weight:600;white-space:nowrap;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--chord);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-block:10px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:38px;border-radius:999px;padding:0 14px;font-weight:600;color:var(--mute)}
+.chip b{font-variant-numeric:tabular-nums;margin-right:6px;color:var(--mute);font-weight:600}
+.chip[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-current=true] b{color:var(--bg);opacity:.6}
+.chip.add{color:var(--ink)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding-block:4px 10px}
+h1{margin:0;font:700 clamp(24px,4.2vw,38px)/1.1 var(--disp);text-wrap:balance;flex:1 1 auto}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:15px}
+.meta span{white-space:nowrap}
+.meta .tr{color:var(--chord);font-weight:700}
+.status{font-size:14px;color:var(--mute);border:0;background:none;min-height:32px;padding:0;font-weight:400;white-space:normal;text-align:start}
+.status.warn{color:var(--chord);text-decoration:underline}
+main{padding-block:18px 28px}
+.sheet{font-family:var(--mono);font-size:var(--fs);line-height:1.38;overflow-x:auto}
+.sheet.two{column-count:2;column-gap:40px;column-rule:1px solid var(--line)}
+.sec{break-inside:avoid;padding-bottom:.7em}
+.sh{display:flex;gap:10px;align-items:center;margin:.2em 0 .35em;font:600 calc(var(--fs)*.78)/1.2 var(--ui)}
+.sh .tag{background:var(--ink);color:var(--bg);border-radius:6px;padding:.18em .55em}
+.sh .rep{color:var(--mute)}
+.ln{white-space:pre;min-height:1.38em}
+.ln.gap{min-height:.6em}
+.cl{color:var(--chord);font-weight:600}
+.cl i{font-style:normal;color:var(--mute);font-weight:400}
+.cue{white-space:pre-wrap;font-family:var(--ui);font-size:calc(var(--fs)*.8);color:var(--cue);background:var(--cuebg);border-radius:6px;padding:.15em .5em;margin:.15em 0;width:fit-content;max-width:100%}
+.empty{color:var(--mute);font-size:17px;max-width:60ch}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.bar .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.bar .wrap::-webkit-scrollbar{display:none}
+.grp{display:flex;gap:4px;align-items:center;flex:none}
+.grp output{min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+.grp output.on{color:var(--chord)}
+.sp{flex:1 0 8px}
+.big{padding:0 18px}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.on-btn{outline:2px solid var(--chord);outline-offset:-2px}
+/* editor and file panel */
+.ed{display:grid;gap:14px;max-width:1100px}
+.ed h2{margin:0;font:700 24px/1.15 var(--disp)}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:600}
+input,textarea{font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px;min-height:44px}
+textarea{font-family:var(--mono);font-size:17px;line-height:1.4;min-height:58vh;resize:vertical;white-space:pre;overflow-x:auto;tab-size:4}
+.help{font-size:15px;color:var(--mute);max-width:70ch;margin:0}
+.help summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:32px}
+.help code{font-family:var(--mono);color:var(--chord)}
+.help ul{padding-left:1.2em;margin:.4em 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.danger{color:var(--chord)}
+.alarm{margin:0;padding:12px 14px;border-radius:10px;background:var(--chord);color:#fff;font-weight:600;font-size:16px;max-width:70ch}
+.ok{margin:0;padding:12px 14px;border-radius:10px;background:var(--cuebg);color:var(--cue);font-weight:600;max-width:70ch}
+a{color:var(--chord)}
+#print{display:none}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row label:first-child{grid-column:1/-1}.sheet.two{column-count:1}.hide-s{display:none}}
+@media print{@page{size:A4;margin:12mm 12mm 14mm}
+:root{color-scheme:light;--bg:#fff;--ink:#000;--mute:#555;--chord:#c8102e;--cue:#5a3a00;--cuebg:#fff0c7;--line:#bbb}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{padding:0;background:#fff}body::before,#root{display:none!important}
+#print{display:block}.pg{break-before:page}.pg:first-child{break-before:auto}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:12px}
+.ph h2{font:700 26px/1.1 var(--disp);margin:0}.ph span{font:600 15px var(--ui);color:#555}
+#print .sheet{overflow:visible}main{animation:none}}
+@media(prefers-reduced-motion:no-preference){main{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}}}
+</style></head><body><div id="root"></div><script type="application/json" id="data">{"v": 1, "savedAt": 1, "songs": [{"id": "golubi", "title": "Голуби", "key": "Em", "bpm": "91", "transpose": 0, "text": "! вступления нет, сразу куплет\n\n[Куплет 1] ×2\n| Em | B | Em | C |\n| G | B | Am | B7 |\n\n[Припев]\n| Em G | C B | Em G | C Am |\n| Em G | C B | Em G | C B7 |\n! по другим разборам припев Em C Am B, проверь на слух\n\n[Куплет 2]\n| Em | B | Em | C |\n| G | B | Am | B7 |\n\n[Припев]\n| Em G | C B | Em G | C Am |\n| Em G | C B | Em G | C B7 |\n\n[Куплет 3]\n| Em | B | Em | C |\n| G | B | Am | B7 |\n\n[Припев] ×2\n| Em G | C B | Em G | C Am |\n| Em G | C B | Em G | C B7 |\n! конец на Em"}, {"id": "kapital", "title": "Капитал", "key": "Am", "bpm": "126", "transpose": 0, "text": "! круг: по 2 доли на аккорд, Dm и D чередуются\n\n[Вступление] ×3\n| Am F | Dm E | Am F | D E |\n\n[Куплет 1] ×4\n| Am F | Dm E | Am F | D E |\n\n[Припев «Капитал»] ×2\n| Am F | Dm E | Am F | D E |\n\n[Проигрыш]\n| Am F | Dm E | Am F | D E |\n\n[Куплет 2] ×4\n| Am F | Dm E | Am F | D E |\n\n[Припев «Капитал»] ×4\n| Am F | Dm E |\n! дальше только Dm\n\n[Проигрыш] ×4\n| Am F | Dm E |\n\n[Куплет 3] ×4\n| Am F | Dm E |\n\n[Финальный припев] ×7\n| Am F | Dm E |\n\n[Концовка]\n| Am F | Dm Dm/C | E/B | E |\n! бас вниз: D – C – B → E"}, {"id": "plate", "title": "В платье белом", "key": "Am", "bpm": "", "transpose": 0, "text": "! тональность по аудио не подтверждена: есть версия на тон выше (Bm). Сверь первый аккорд с записью\n\n[Вступление] ×2\n| Dm | G | C | Am |\n\n[Куплет 1] ×8\n| Dm | G | C | Am |\n\n[Припев]\n| F | Fm | Am | Am7 |\n| F | Fm | C | G |\n! F → Fm: корень остаётся F\n\n[Проигрыш] ×2\n| Dm | G | C | Am |\n\n[Куплет 2] ×8\n| Dm | G | C | Am |\n\n[Припев]\n| F | Fm | Am | Am7 |\n| F | Fm | C | G |\n\n[Бридж] ×8\n| Dm | F | G | Am |\n! бас вверх: D – F – G – A\n\n[Соло] ×4\n| Dm | G | C | Am |\n\n[Припев]\n| F | Fm | Am | Am7 |\n| F | Fm | C | G |\n\n[Бридж / аутро] ×8\n| Dm | F | G | Am |\n\n[Кода]\n| Dm | F | G | C |\n! конец на C"}, {"id": "au", "title": "Ау", "key": "Am", "bpm": "123", "transpose": 0, "text": "[Вступление]\n| Am | Am | Am | Am |\n\n[Куплет 1] ×2\n| Am | Am | Dm | Dm |\n| F E | F E | Am | E |\n\n[Припев] ×4\n| Dm E | Am F |\n! последний раз заканчиваем на Am\n\n[Куплет 2] ×2\n| Am | Am | Dm | Dm |\n| F E | F E | Am | E |\n\n[Припев] ×4\n| Dm E | Am F |\n\n[Бридж] ×8\n| Dm E | Am |\n\n[Соло] ×4\n| Dm E | Am F |\n\n[Припев] ×4\n| Dm E | Am F |\n! финал на Am"}, {"id": "voiny", "title": "Воины света", "key": "Am", "bpm": "105", "transpose": 0, "text": "[Вступление]\n| Am | Am | Am | Am |\n! рифф: педаль A восьмыми, ход C–E–G–C, в конце C–C–B → A\n\n[Куплет 1] ×4\n| Am F | G C |\n\n[Припев]\n| Am F | G C | Am F | G (C) |\n\n[Проигрыш]\n| Am | Am | Am | Am |\n\n[Куплет 2] ×4\n| Am F | G C |\n\n[Припев]\n| Am F | G C | Am F | G (C) |\n\n[Бридж] ×4\n| Am | Dm7 | G | C |\n! тихо, перебор\n\n[Припев] ×2\n| Am F | G C | Am F | G C |"}, {"id": "evp", "title": "Евпатория", "key": "C", "bpm": "141", "transpose": 0, "text": "! версия 1998 года, «Ты кинула». Вся песня на одном круге C E Am F\n\n[Вступление]\n| C E | Am F | C E | Am Fm |\n\n[Куплет 1] ×4\n| C E | Am F |\n\n[Проигрыш]\n| C E | Am F |\n\n[Куплет 2] ×4\n| C E | Am F |\n\n[Припев] ×4\n| C E | Am F |\n\n[Проигрыш]\n| C E | Am F |\n\n[Куплет 3] ×4\n| C E | Am F |\n\n[Припев] ×2\n| C E | Am F |\n\n[Проигрыш] ×4\n| C E | Am F |\n\n[Припев] ×2\n| C E | Am F |\n\n[Кода] ×4\n| C E | Am F |\n! стоп на C"}]}</script><script id="app">
+{
+const D=document,$=s=>D.querySelector(s);
+const CSS=D.getElementById('css').textContent,APP=D.getElementById('app').textContent;
+const HEAD=`<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Бас-шпаргалки</title><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Бас"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#111113"><link rel="stylesheet" href="fonts.css">`;
+const K='bass-sheets:';
+const get=k=>{try{return localStorage.getItem(K+k)}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(K+k,v);return true}catch(e){return false}};
+const del=k=>{try{localStorage.removeItem(K+k)}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const canStore=(()=>{try{localStorage.setItem(K+'t','1');const ok=localStorage.getItem(K+'t')==='1';localStorage.removeItem(K+'t');return ok}catch(e){return false}})();
+let state=JSON.parse(D.getElementById('data').textContent);
+try{const d=JSON.parse(get('songs')||'null');if(d&&Array.isArray(d.songs)&&d.savedAt>(state.savedAt||0))state=d}catch(e){}
+let backedUp=state.savedAt<=1||get('backup')===String(state.savedAt);
+let cur=Math.max(0,Math.min(+(get('cur')||0)|0,state.songs.length-1));
+let fs=+(get('fs'))||20,cols=+(get('cols'))||1,view='song',msg='',pending=null;
+let restored=null;try{restored=JSON.parse(get('form')||'null')}catch(e){}
+
+/* chords */
+const SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const IDX={C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,Fb:4,'E#':5,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11,H:11,Cb:11,'B#':0};
+const norm=a=>a.replace('♯','#').replace('♭','b');
+let NOTES=SHARP;
+function spell(key,n){const m=String(key||'').trim().match(/^([A-H])([#b♯♭]?)(m?)/);if(!m)return SHARP;const i=IDX[m[1]+norm(m[2])];if(i===undefined)return SHARP;const t=(i+n%12+24)%12;return(m[3]?[0,2,3,5,7,10]:[1,3,5,8,10]).includes(t)?FLAT:SHARP}
+const CH=/^(\(?)([A-H])([#b♯♭]?)([^\/\s]*?)(?:\/([A-H])([#b♯♭]?))?(\)?)$/;
+const SUF=/^(?:m|min|maj|M|dim|aug|sus|add|\+|°|ø|[0-9]|\(|\)|#|b|-)*$/;
+const IGN=/^(?:[|\-–—.:\/%]+|\(?[x×х*]?\d+[x×х*]?\)?|[x×х*])$/i;
+function isChord(t){if(t==='N.C.')return true;const m=t.match(CH);return !!m&&SUF.test(m[4])}
+function isChordLine(l){const t=l.trim().split(/\s+/);let n=0;for(const w of t){if(isChord(w))n++;else if(!IGN.test(w))return false}return n>0}
+function sh(r,a,n){const i=IDX[r+norm(a)];return i===undefined?r+a:NOTES[(i+n%12+12)%12]}
+function tr(t,n){const m=t.match(CH);if(!m||!n)return t;return m[1]+sh(m[2],m[3],n)+m[4]+(m[5]?'/'+sh(m[5],m[6],n):'')+m[7]}
+function chordLine(line,n){let out='',debt=0;for(const p of line.split(/(\s+)/)){if(!p)continue;
+  if(/^\s+$/.test(p)){let len=p.length;if(debt>0){const k=Math.min(debt,len-1);len-=k;debt-=k}out+=' '.repeat(len);continue}
+  if(isChord(p)){const t=tr(p,n),d=t.length-p.length;if(d>0)debt+=d;out+='<b>'+esc(t)+'</b>'+(d<0?' '.repeat(-d):'')}
+  else out+='<i>'+esc(p)+'</i>'}return out}
+function sheet(text,n){let h='',open=false;const close=()=>{if(open){h+='</section>';open=false}};
+  for(const ln of String(text||'').replace(/\r/g,'').split('\n')){let m;
+    if((m=ln.match(/^\s*\[([^\]]+)\]\s*(.*)$/))&&!isChord(m[1])){close();h+='<section class="sec"><h3 class="sh"><span class="tag">'+esc(m[1])+'</span>'+(m[2]?'<span class="rep">'+esc(m[2])+'</span>':'')+'</h3>';open=true;continue}
+    if(!open){h+='<section class="sec">';open=true}
+    if(!ln.trim()){h+='<div class="ln gap"></div>';continue}
+    if(m=ln.match(/^\s*!\s?(.*)$/)){h+='<div class="cue">'+esc(m[1])+'</div>';continue}
+    h+=isChordLine(ln)?'<div class="ln cl">'+chordLine(ln,n)+'</div>':'<div class="ln">'+esc(ln)+'</div>'}
+  close();return h}
+function pl(n){const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'песня':a>=2&&a<=4&&(b<12||b>14)?'песни':'песен')}
+function songMeta(s,n){return [s.key,s.bpm?s.bpm+' bpm':'',n?'транспонировано '+(n>0?'+':'')+n:''].filter(Boolean).join(' · ')}
+
+/* shell */
+D.getElementById('root').innerHTML=`<header class="top"><nav class="chips wrap" id="chips" aria-label="Песни сета"></nav><div class="head wrap"><h1 id="title"></h1><div class="meta" id="meta"></div></div></header><main class="wrap" id="main"></main>
+<footer class="bar"><div class="wrap">
+<div class="grp"><button id="prev" class="big" aria-label="Предыдущая песня">←</button><button id="next" class="big pri" aria-label="Следующая песня">След. →</button></div>
+<div class="grp" aria-label="Размер шрифта"><button id="fsm" aria-label="Мельче">A−</button><button id="fsp" aria-label="Крупнее">A+</button></div>
+<div class="grp" aria-label="Транспонирование"><button id="trm" aria-label="На полтона ниже">−</button><output id="tro">тон 0</output><button id="trp" aria-label="На полтона выше">+</button></div>
+<button id="cols" class="hide-s">2 колонки</button><span class="sp"></span>
+<button id="file">Копия</button><button id="edit">Править</button></div></footer>`;
+
+const song=()=>state.songs[cur];
+function render(){
+  const s=song();D.documentElement.style.setProperty('--fs',fs+'px');
+  $('#chips').innerHTML=state.songs.map((x,i)=>`<button class="chip" data-i="${i}" aria-current="${i===cur&&view!=='file'}"><b>${i+1}</b>${esc(x.title||'Без названия')}</button>`).join('')+'<button class="chip add" id="add">+ песня</button>';
+  const busy=view!=='song';
+  for(const id of['fsm','fsp','trm','trp','cols'])$('#'+id).disabled=busy;
+  $('#prev').disabled=busy||cur<=0;$('#next').disabled=busy||cur>=state.songs.length-1;
+  $('#cols').textContent=cols===2?'1 колонка':'2 колонки';
+  $('#edit').textContent=view==='edit'?'Закрыть':'Править';$('#edit').disabled=view==='file'||!s;
+  $('#file').textContent=view==='file'?'Закрыть':'Копия';$('#file').classList.toggle('on-btn',!backedUp&&view!=='file');
+  if(view==='file')return renderFile();
+  if(!s){$('#title').textContent='Сет пустой';$('#meta').innerHTML='';$('#main').innerHTML='<p class="empty">Нажми «+ песня» сверху, чтобы добавить первую.</p>';return}
+  $('#title').textContent=s.title||'Без названия';
+  const n=s.transpose|0;NOTES=spell(s.key,n);
+  $('#meta').innerHTML=[s.key?`<span>${esc(s.key)}</span>`:'',s.bpm?`<span>${esc(s.bpm)} bpm</span>`:'',n?`<span class="tr">транспонировано ${n>0?'+':''}${n}</span>`:'',msg?`<button class="status${/НЕ |не /.test(msg)?' warn':''}" id="st">${esc(msg)}</button>`:''].join('');
+  $('#tro').textContent='тон '+(n>0?'+':'')+n;$('#tro').classList.toggle('on',!!n);
+  if(view==='edit')return renderEd();
+  $('#main').innerHTML=s.text&&s.text.trim()?`<div class="sheet${cols===2?' two':''}">${sheet(s.text,n)}</div>`:'<p class="empty">Тут пока пусто. Нажми «Править» и вставь аккорды с текстом.</p>';
+  D.querySelector('.chip[aria-current=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function renderEd(){const s=song(),f=restored&&restored.id===s.id?restored:s;
+  $('#main').innerHTML=`<form class="ed" id="ed">
+${canStore?'':'<p class="alarm">Этот браузер не даёт ничего запоминать: после закрытия правка пропадёт. Открой шпаргалку с иконки на экране «Домой» или в Safari.</p>'}
+${f!==s?'<p class="ok">Восстановил правку, которую ты не успел сохранить. Проверь и нажми «Сохранить».</p>':''}
+<div class="row"><label>Название<input id="f-title" value="${esc(f.title)}"></label><label>Тональность, строй<input id="f-key" value="${esc(f.key)}" placeholder="Am"></label><label>Темп<input id="f-bpm" inputmode="numeric" value="${esc(f.bpm)}" placeholder="120"></label></div>
+<label>Аккорды и текст<textarea id="f-text" spellcheck="false" autocapitalize="off" autocorrect="off">${esc(f.text)}</textarea></label>
+<details class="help"><summary>Как писать</summary><ul>
+<li>Скопируй песню с аккордами с <a href="https://amdm.ru/search/?q=${encodeURIComponent((s.title||''))}" target="_blank" rel="noopener">amdm.ru</a> и вставь сюда. Строки из одних аккордов сами станут красными, текст под ними останется как есть.</li>
+<li>Часть песни: отдельная строка <code>[Припев]</code>, можно с пометкой: <code>[Припев] ×2</code>.</li>
+<li>Подсказка себе жёлтым: строка с восклицательным знаком, например <code>! стоп, вступает бас</code>.</li>
+<li>Повторы и такты можно писать прямо в строке аккордов: <code>| Am | F | C | G | ×2</code>.</li>
+<li>Всё, что ты печатаешь, сразу запоминается, даже если не успел нажать «Сохранить».</li></ul></details>
+<div class="acts"><button type="submit" class="pri">Сохранить</button><button type="button" id="cancel">Отмена</button><span class="sp"></span>
+<button type="button" id="up" ${cur===0?'disabled':''}>Раньше в сете</button><button type="button" id="down" ${cur>=state.songs.length-1?'disabled':''}>Позже в сете</button><button type="button" id="del" class="danger">Удалить песню</button></div></form>`;}
+function renderFile(){
+  $('#title').textContent='Копия песен';$('#meta').innerHTML='';
+  const last=get('backupAt');
+  $('#main').innerHTML=`<div class="ed">
+<p class="help">Все песни и правки хранятся на этом устройстве и работают без интернета. Когда закончишь править, сделай копию и сохрани её в «Файлы» или отправь себе: если что-то случится с iPad или браузером, из неё всё восстановится.</p>
+${backedUp?`<p class="ok">${last?'Последняя копия: '+esc(last)+'. Новых правок после неё нет.':'Правок пока нет, копия не нужна.'}</p>`:'<p class="alarm">Есть правки, которых нет ни в одной копии.</p>'}
+<div class="acts"><button id="exp" class="pri">Сделать копию</button><button id="impb">Загрузить из копии</button><button id="pdf">PDF для печати</button></div>
+<input type="file" id="imp" accept=".html,.htm,.json,text/html,application/json" hidden>
+<div id="impbox">${pending?`<p class="ok">В копии ${pl(pending.songs.length)}: ${esc(pending.songs.map(x=>x.title).join(', '))}. Заменить ими всё, что сейчас здесь?</p><div class="acts"><button id="impyes" class="pri">Заменить</button><button id="impno">Не надо</button></div>`:''}</div>
+${msg?`<p class="help">${esc(msg)}</p>`:''}
+</div>`;}
+
+/* storage */
+function save(text){state.savedAt=Date.now();backedUp=false;const ok=put('songs',JSON.stringify(state));put('cur',cur);
+  msg=ok?(text||'Сохранено на этом устройстве'):'НЕ сохранено: браузер не даёт ничего запоминать';
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  render()}
+function go(i){if(i<0||i>=state.songs.length)return;cur=i;put('cur',cur);msg='';render();scrollTo(0,0)}
+function saveForm(){const s=song();if($('#ed')&&s){s.title=$('#f-title').value.trim();s.key=$('#f-key').value.trim();s.bpm=$('#f-bpm').value.trim();s.text=$('#f-text').value}del('form');restored=null}
+
+/* copies */
+function staticAll(){const keep=NOTES,out=state.songs.map((s,i)=>{const n=s.transpose|0;NOTES=spell(s.key,n);return '<h1 class="wrap" style="padding-top:28px">'+(i+1)+'. '+esc(s.title)+'</h1><main class="wrap"><div class="sheet">'+sheet(s.text,n)+'</div></main>'}).join('');NOTES=keep;return out}
+function buildDoc(){return '<!DOCTYPE html>\n<html lang="ru"><head>'+HEAD+'<style id="css">'+CSS+'</style></head><body><div id="root">'+staticAll()+'</div><script type="application/json" id="data">'+JSON.stringify(state).replace(/</g,'\\u003c')+'<\/script><script id="app">'+APP+'<\/script></body></html>'}
+function markBackup(){backedUp=true;put('backup',String(state.savedAt));put('backupAt',new Date().toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}));msg='Копия сделана';render()}
+async function exportCopy(){const name='Шпаргалки бас '+new Date().toLocaleDateString('ru-RU')+'.html',html=buildDoc();
+  try{const f=new File([html],name,{type:'text/html'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});markBackup();return}}
+  catch(e){if(e&&e.name==='AbortError')return}
+  try{const a=D.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=name;D.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);markBackup()}
+  catch(e){msg='Копию сделать не вышло: '+(e&&e.message||e);render()}}
+function readCopy(file){const r=new FileReader();r.onload=()=>{const t=String(r.result||'');let obj=null;
+  try{const m=t.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/);obj=JSON.parse(m?m[1]:t)}catch(e){}
+  if(!obj||!Array.isArray(obj.songs)){pending=null;msg='В этом файле нет песен. Выбери копию, которую делал кнопкой «Сделать копию».'}else{pending=obj;msg=''}
+  render()};r.readAsText(file)}
+function buildPrint(){let p=D.getElementById('print');if(!p){p=D.createElement('div');p.id='print';D.body.appendChild(p)}
+  const keep=NOTES;p.innerHTML=state.songs.map((s,i)=>{const n=s.transpose|0;NOTES=spell(s.key,n);return '<article class="pg"><header class="ph"><h2>'+(i+1)+'. '+esc(s.title)+'</h2><span>'+esc(songMeta(s,n))+'</span></header><div class="sheet">'+sheet(s.text,n)+'</div></article>'}).join('');NOTES=keep}
+addEventListener('beforeprint',buildPrint);
+
+/* events */
+D.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.id,s=song();
+  if(b.dataset.i){if(view==='edit')return;view='song';go(+b.dataset.i);return}
+  if(id==='add'){state.songs.push({id:'s'+Date.now(),title:'Новая песня',key:'',bpm:'',transpose:0,text:''});cur=state.songs.length-1;view='edit';save('Песня добавлена');$('#f-title')?.select();return}
+  if(id==='prev')go(cur-1);if(id==='next')go(cur+1);
+  if(id==='fsm'||id==='fsp'){fs=Math.max(13,Math.min(44,fs+(id==='fsp'?2:-2)));put('fs',fs);render()}
+  if(id==='cols'){cols=cols===2?1:2;put('cols',cols);render()}
+  if((id==='trm'||id==='trp')&&s){s.transpose=((s.transpose|0)+(id==='trp'?1:-1));if(s.transpose>11||s.transpose<-11)s.transpose=0;save(' ')}
+  if(id==='edit'){view=view==='edit'?'song':'edit';msg='';render();if(view==='edit')$('#f-text')?.focus({preventScroll:true})}
+  if(id==='cancel'){del('form');restored=null;view='song';msg='';render()}
+  if(id==='file'){view=view==='file'?'song':'file';msg='';pending=null;render();scrollTo(0,0)}
+  if(id==='st'&&!backedUp){view='file';msg='';render()}
+  if(id==='up'||id==='down'){saveForm();const j=cur+(id==='up'?-1:1);[state.songs[cur],state.songs[j]]=[state.songs[j],state.songs[cur]];cur=j;save('Порядок сохранён')}
+  if(id==='del'){if(b.dataset.sure){del('form');restored=null;state.songs.splice(cur,1);cur=Math.max(0,cur-1);view='song';save('Песня удалена')}else{b.dataset.sure=1;b.textContent='Точно удалить? Нажми ещё раз';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Удалить песню'}},4000)}}
+  if(id==='exp')exportCopy();
+  if(id==='impb')$('#imp').click();
+  if(id==='impyes'&&pending){state=pending;pending=null;cur=0;view='song';save('Песни загружены из копии');markBackup()}
+  if(id==='impno'){pending=null;msg='';render()}
+  if(id==='pdf'){buildPrint();setTimeout(()=>{try{print()}catch(er){msg='Печать здесь не открылась';render()}},60)}
+});
+D.addEventListener('change',e=>{if(e.target.id==='imp'&&e.target.files&&e.target.files[0])readCopy(e.target.files[0])});
+D.addEventListener('submit',e=>{e.preventDefault();saveForm();view='song';save();scrollTo(0,0)});
+let tmr=0;D.addEventListener('input',e=>{if(!e.target.closest('#ed'))return;clearTimeout(tmr);tmr=setTimeout(()=>{const s=song();if(!s||!$('#f-text'))return;put('form',JSON.stringify({id:s.id,title:$('#f-title').value,key:$('#f-key').value,bpm:$('#f-bpm').value,text:$('#f-text').value}))},400)});
+D.addEventListener('keydown',e=>{if(view!=='song'||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key,step=innerHeight*.7;
+  if(k==='ArrowRight'){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'){e.preventDefault();go(cur-1)}
+  else if(k==='PageDown'||k===' '){e.preventDefault();if(innerHeight+scrollY>=D.documentElement.scrollHeight-4)go(cur+1);else scrollBy({top:step,behavior:'smooth'})}
+  else if(k==='PageUp'){e.preventDefault();scrollBy({top:-step,behavior:'smooth'})}});
+
+/* keep the screen on */
+let wl=null;async function wake(){if(wl||!('wakeLock' in navigator)||D.visibilityState!=='visible')return;try{wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}catch(e){}}
+D.addEventListener('pointerdown',wake);D.addEventListener('visibilitychange',wake);
+
+if(restored){const i=state.songs.findIndex(x=>x.id===restored.id);if(i>=0){cur=i;view='edit'}else{del('form');restored=null}}
+render();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
