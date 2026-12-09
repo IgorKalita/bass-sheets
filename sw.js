@@ -1,5 +1,5 @@
 // Offline cache: the app opens from cache first, then refreshes itself in the background when there is a network.
-const C = 'bass-sheets-v1';
+const C = 'bass-sheets-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './fonts.css', './icon-180.png', './icon-192.png', './icon-512.png',
   './fonts/IBMPlexMono-400-cyrillic.woff2', './fonts/IBMPlexMono-400-latin.woff2', './fonts/IBMPlexMono-600-cyrillic.woff2',
   './fonts/IBMPlexMono-600-latin.woff2', './fonts/Onest-400-cyrillic.woff2', './fonts/Onest-400-latin.woff2',

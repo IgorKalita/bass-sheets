@@ -24,6 +24,16 @@ button:disabled{opacity:.35;cursor:default}
 .chip[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip[aria-current=true] b{color:var(--bg);opacity:.6}
 .chip.add{color:var(--ink)}
+.sets{display:flex;gap:4px;align-items:center;overflow-x:auto;padding-block:8px 0;scrollbar-width:none}
+.sets::-webkit-scrollbar{display:none}
+.set{flex:none;min-height:36px;border:0;border-radius:8px;background:none;padding:0 10px;font:700 15px/1 var(--disp);color:var(--mute)}
+.set small{font:600 13px var(--ui);margin-left:4px;opacity:.7}
+.set[aria-current=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--chord);border-radius:0}
+.set.tool{font:600 14px var(--ui);color:var(--ink);border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:700px}
+.list li{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:4px 4px 4px 12px}
+.list li span{flex:1;font-weight:600}.list li b{color:var(--mute);font-variant-numeric:tabular-nums;margin-right:8px}
+.list button{min-width:44px;padding:0}
 .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding-block:4px 10px}
 h1{margin:0;font:700 clamp(24px,4.2vw,38px)/1.1 var(--disp);text-wrap:balance;flex:1 1 auto}
 .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:15px}
@@ -59,8 +69,9 @@ main{padding-block:18px 28px}
 .ed h2{margin:0;font:700 24px/1.15 var(--disp)}
 .row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
 label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:600}
-input,textarea{font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px;min-height:44px}
-textarea{font-family:var(--mono);font-size:17px;line-height:1.4;min-height:58vh;resize:vertical;white-space:pre;overflow-x:auto;tab-size:4}
+input,textarea,select{font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px;min-height:44px}
+textarea{font-family:var(--mono);font-size:17px;line-height:1.4;min-height:58vh;}
+#ed textarea{resize:vertical;white-space:pre;overflow-x:auto;tab-size:4}
 .help{font-size:15px;color:var(--mute);max-width:70ch;margin:0}
 .help summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:32px}
 .help code{font-family:var(--mono);color:var(--chord)}
@@ -81,7 +92,7 @@ body{padding:0;background:#fff}body::before,#root{display:none!important}
 .ph h2{font:700 26px/1.1 var(--disp);margin:0}.ph span{font:600 15px var(--ui);color:#555}
 #print .sheet{overflow:visible}main{animation:none}}
 @media(prefers-reduced-motion:no-preference){main{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}}}
-</style></head><body><div id="root"></div><script type="application/json" id="data">{"v": 1, "savedAt": 1, "songs": [{"id": "golubi", "title": "Голуби", "key": "Em", "bpm": "91", "transpose": 0, "text": "! вступления нет, сразу куплет\n\n[Куплет 1] ×2\n| Em | B | Em | C |\n| G | B | Am | B7 |\n\n[Припев]\n| Em G | C B | Em G | C Am |\n| Em G | C B | Em G | C B7 |\n! по другим разборам припев Em C Am B, проверь на слух\n\n[Куплет 2]\n| Em | B | Em | C |\n| G | B | Am | B7 |\n\n[Припев]\n| Em G | C B | Em G | C Am |\n| Em G | C B | Em G | C B7 |\n\n[Куплет 3]\n| Em | B | Em | C |\n| G | B | Am | B7 |\n\n[Припев] ×2\n| Em G | C B | Em G | C Am |\n| Em G | C B | Em G | C B7 |\n! конец на Em"}, {"id": "kapital", "title": "Капитал", "key": "Am", "bpm": "126", "transpose": 0, "text": "! круг: по 2 доли на аккорд, Dm и D чередуются\n\n[Вступление] ×3\n| Am F | Dm E | Am F | D E |\n\n[Куплет 1] ×4\n| Am F | Dm E | Am F | D E |\n\n[Припев «Капитал»] ×2\n| Am F | Dm E | Am F | D E |\n\n[Проигрыш]\n| Am F | Dm E | Am F | D E |\n\n[Куплет 2] ×4\n| Am F | Dm E | Am F | D E |\n\n[Припев «Капитал»] ×4\n| Am F | Dm E |\n! дальше только Dm\n\n[Проигрыш] ×4\n| Am F | Dm E |\n\n[Куплет 3] ×4\n| Am F | Dm E |\n\n[Финальный припев] ×7\n| Am F | Dm E |\n\n[Концовка]\n| Am F | Dm Dm/C | E/B | E |\n! бас вниз: D – C – B → E"}, {"id": "plate", "title": "В платье белом", "key": "Am", "bpm": "", "transpose": 0, "text": "! тональность по аудио не подтверждена: есть версия на тон выше (Bm). Сверь первый аккорд с записью\n\n[Вступление] ×2\n| Dm | G | C | Am |\n\n[Куплет 1] ×8\n| Dm | G | C | Am |\n\n[Припев]\n| F | Fm | Am | Am7 |\n| F | Fm | C | G |\n! F → Fm: корень остаётся F\n\n[Проигрыш] ×2\n| Dm | G | C | Am |\n\n[Куплет 2] ×8\n| Dm | G | C | Am |\n\n[Припев]\n| F | Fm | Am | Am7 |\n| F | Fm | C | G |\n\n[Бридж] ×8\n| Dm | F | G | Am |\n! бас вверх: D – F – G – A\n\n[Соло] ×4\n| Dm | G | C | Am |\n\n[Припев]\n| F | Fm | Am | Am7 |\n| F | Fm | C | G |\n\n[Бридж / аутро] ×8\n| Dm | F | G | Am |\n\n[Кода]\n| Dm | F | G | C |\n! конец на C"}, {"id": "au", "title": "Ау", "key": "Am", "bpm": "123", "transpose": 0, "text": "[Вступление]\n| Am | Am | Am | Am |\n\n[Куплет 1] ×2\n| Am | Am | Dm | Dm |\n| F E | F E | Am | E |\n\n[Припев] ×4\n| Dm E | Am F |\n! последний раз заканчиваем на Am\n\n[Куплет 2] ×2\n| Am | Am | Dm | Dm |\n| F E | F E | Am | E |\n\n[Припев] ×4\n| Dm E | Am F |\n\n[Бридж] ×8\n| Dm E | Am |\n\n[Соло] ×4\n| Dm E | Am F |\n\n[Припев] ×4\n| Dm E | Am F |\n! финал на Am"}, {"id": "voiny", "title": "Воины света", "key": "Am", "bpm": "105", "transpose": 0, "text": "[Вступление]\n| Am | Am | Am | Am |\n! рифф: педаль A восьмыми, ход C–E–G–C, в конце C–C–B → A\n\n[Куплет 1] ×4\n| Am F | G C |\n\n[Припев]\n| Am F | G C | Am F | G (C) |\n\n[Проигрыш]\n| Am | Am | Am | Am |\n\n[Куплет 2] ×4\n| Am F | G C |\n\n[Припев]\n| Am F | G C | Am F | G (C) |\n\n[Бридж] ×4\n| Am | Dm7 | G | C |\n! тихо, перебор\n\n[Припев] ×2\n| Am F | G C | Am F | G C |"}, {"id": "evp", "title": "Евпатория", "key": "C", "bpm": "141", "transpose": 0, "text": "! версия 1998 года, «Ты кинула». Вся песня на одном круге C E Am F\n\n[Вступление]\n| C E | Am F | C E | Am Fm |\n\n[Куплет 1] ×4\n| C E | Am F |\n\n[Проигрыш]\n| C E | Am F |\n\n[Куплет 2] ×4\n| C E | Am F |\n\n[Припев] ×4\n| C E | Am F |\n\n[Проигрыш]\n| C E | Am F |\n\n[Куплет 3] ×4\n| C E | Am F |\n\n[Припев] ×2\n| C E | Am F |\n\n[Проигрыш] ×4\n| C E | Am F |\n\n[Припев] ×2\n| C E | Am F |\n\n[Кода] ×4\n| C E | Am F |\n! стоп на C"}]}</script><script id="app">
+</style></head><body><div id="root"></div><script type="application/json" id="data">{"v": 2, "savedAt": 1, "sets": [{"id": "lyapis", "name": "Ляпис", "songs": [{"id": "golubi", "title": "Голуби", "key": "Em", "bpm": "91", "transpose": 0, "text": "! вступления нет, сразу куплет\n\n[Куплет 1] ×2\n| Em | B | Em | C |\n| G | B | Am | B7 |\n\n[Припев]\n| Em G | C B | Em G | C Am |\n| Em G | C B | Em G | C B7 |\n! по другим разборам припев Em C Am B, проверь на слух\n\n[Куплет 2]\n| Em | B | Em | C |\n| G | B | Am | B7 |\n\n[Припев]\n| Em G | C B | Em G | C Am |\n| Em G | C B | Em G | C B7 |\n\n[Куплет 3]\n| Em | B | Em | C |\n| G | B | Am | B7 |\n\n[Припев] ×2\n| Em G | C B | Em G | C Am |\n| Em G | C B | Em G | C B7 |\n! конец на Em"}, {"id": "kapital", "title": "Капитал", "key": "Am", "bpm": "126", "transpose": 0, "text": "! круг: по 2 доли на аккорд, Dm и D чередуются\n\n[Вступление] ×3\n| Am F | Dm E | Am F | D E |\n\n[Куплет 1] ×4\n| Am F | Dm E | Am F | D E |\n\n[Припев «Капитал»] ×2\n| Am F | Dm E | Am F | D E |\n\n[Проигрыш]\n| Am F | Dm E | Am F | D E |\n\n[Куплет 2] ×4\n| Am F | Dm E | Am F | D E |\n\n[Припев «Капитал»] ×4\n| Am F | Dm E |\n! дальше только Dm\n\n[Проигрыш] ×4\n| Am F | Dm E |\n\n[Куплет 3] ×4\n| Am F | Dm E |\n\n[Финальный припев] ×7\n| Am F | Dm E |\n\n[Концовка]\n| Am F | Dm Dm/C | E/B | E |\n! бас вниз: D – C – B → E"}, {"id": "plate", "title": "В платье белом", "key": "Am", "bpm": "", "transpose": 0, "text": "! тональность по аудио не подтверждена: есть версия на тон выше (Bm). Сверь первый аккорд с записью\n\n[Вступление] ×2\n| Dm | G | C | Am |\n\n[Куплет 1] ×8\n| Dm | G | C | Am |\n\n[Припев]\n| F | Fm | Am | Am7 |\n| F | Fm | C | G |\n! F → Fm: корень остаётся F\n\n[Проигрыш] ×2\n| Dm | G | C | Am |\n\n[Куплет 2] ×8\n| Dm | G | C | Am |\n\n[Припев]\n| F | Fm | Am | Am7 |\n| F | Fm | C | G |\n\n[Бридж] ×8\n| Dm | F | G | Am |\n! бас вверх: D – F – G – A\n\n[Соло] ×4\n| Dm | G | C | Am |\n\n[Припев]\n| F | Fm | Am | Am7 |\n| F | Fm | C | G |\n\n[Бридж / аутро] ×8\n| Dm | F | G | Am |\n\n[Кода]\n| Dm | F | G | C |\n! конец на C"}, {"id": "au", "title": "Ау", "key": "Am", "bpm": "123", "transpose": 0, "text": "[Вступление]\n| Am | Am | Am | Am |\n\n[Куплет 1] ×2\n| Am | Am | Dm | Dm |\n| F E | F E | Am | E |\n\n[Припев] ×4\n| Dm E | Am F |\n! последний раз заканчиваем на Am\n\n[Куплет 2] ×2\n| Am | Am | Dm | Dm |\n| F E | F E | Am | E |\n\n[Припев] ×4\n| Dm E | Am F |\n\n[Бридж] ×8\n| Dm E | Am |\n\n[Соло] ×4\n| Dm E | Am F |\n\n[Припев] ×4\n| Dm E | Am F |\n! финал на Am"}, {"id": "voiny", "title": "Воины света", "key": "Am", "bpm": "105", "transpose": 0, "text": "[Вступление]\n| Am | Am | Am | Am |\n! рифф: педаль A восьмыми, ход C–E–G–C, в конце C–C–B → A\n\n[Куплет 1] ×4\n| Am F | G C |\n\n[Припев]\n| Am F | G C | Am F | G (C) |\n\n[Проигрыш]\n| Am | Am | Am | Am |\n\n[Куплет 2] ×4\n| Am F | G C |\n\n[Припев]\n| Am F | G C | Am F | G (C) |\n\n[Бридж] ×4\n| Am | Dm7 | G | C |\n! тихо, перебор\n\n[Припев] ×2\n| Am F | G C | Am F | G C |"}, {"id": "evp", "title": "Евпатория", "key": "C", "bpm": "141", "transpose": 0, "text": "! версия 1998 года, «Ты кинула». Вся песня на одном круге C E Am F\n\n[Вступление]\n| C E | Am F | C E | Am Fm |\n\n[Куплет 1] ×4\n| C E | Am F |\n\n[Проигрыш]\n| C E | Am F |\n\n[Куплет 2] ×4\n| C E | Am F |\n\n[Припев] ×4\n| C E | Am F |\n\n[Проигрыш]\n| C E | Am F |\n\n[Куплет 3] ×4\n| C E | Am F |\n\n[Припев] ×2\n| C E | Am F |\n\n[Проигрыш] ×4\n| C E | Am F |\n\n[Припев] ×2\n| C E | Am F |\n\n[Кода] ×4\n| C E | Am F |\n! стоп на C"}]}]}</script><script id="app">
 {
 const D=document,$=s=>D.querySelector(s);
 const CSS=D.getElementById('css').textContent,APP=D.getElementById('app').textContent;
@@ -92,10 +103,14 @@ const put=(k,v)=>{try{localStorage.setItem(K+k,v);return true}catch(e){return fa
 const del=k=>{try{localStorage.removeItem(K+k)}catch(e){}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const canStore=(()=>{try{localStorage.setItem(K+'t','1');const ok=localStorage.getItem(K+'t')==='1';localStorage.removeItem(K+'t');return ok}catch(e){return false}})();
-let state=JSON.parse(D.getElementById('data').textContent);
-try{const d=JSON.parse(get('songs')||'null');if(d&&Array.isArray(d.songs)&&d.savedAt>(state.savedAt||0))state=d}catch(e){}
+function mig(o){if(!o||typeof o!=='object')return null;if(Array.isArray(o.sets))return o;if(Array.isArray(o.songs))return{v:2,savedAt:o.savedAt||0,sets:[{id:'lyapis',name:'Ляпис',songs:o.songs}]};return null}
+let state=mig(JSON.parse(D.getElementById('data').textContent));
+try{const d=mig(JSON.parse(get('songs')||'null'));if(d&&d.savedAt>(state.savedAt||0))state=d}catch(e){}
+if(!state.sets.length)state.sets.push({id:'set'+Date.now(),name:'Сет 1',songs:[]});
+let cs=Math.max(0,Math.min(+(get('set')||0)|0,state.sets.length-1));
+const SG=()=>state.sets[cs].songs,SET=()=>state.sets[cs];
 let backedUp=state.savedAt<=1||get('backup')===String(state.savedAt);
-let cur=Math.max(0,Math.min(+(get('cur')||0)|0,state.songs.length-1));
+let cur=Math.max(0,Math.min(+(get('cur')||0)|0,SG().length-1));
 let fs=+(get('fs'))||20,cols=+(get('cols'))||1,view='song',msg='',pending=null;
 let restored=null;try{restored=JSON.parse(get('form')||'null')}catch(e){}
 
@@ -124,11 +139,12 @@ function sheet(text,n){let h='',open=false;const close=()=>{if(open){h+='</secti
     if(m=ln.match(/^\s*!\s?(.*)$/)){h+='<div class="cue">'+esc(m[1])+'</div>';continue}
     h+=isChordLine(ln)?'<div class="ln cl">'+chordLine(ln,n)+'</div>':'<div class="ln">'+esc(ln)+'</div>'}
   close();return h}
+function pls(n){const a=n%10,b=n%100;return a===1&&b!==11?'песня':a>=2&&a<=4&&(b<12||b>14)?'песни':'песен'}
 function pl(n){const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'песня':a>=2&&a<=4&&(b<12||b>14)?'песни':'песен')}
 function songMeta(s,n){return [s.key,s.bpm?s.bpm+' bpm':'',n?'транспонировано '+(n>0?'+':'')+n:''].filter(Boolean).join(' · ')}
 
 /* shell */
-D.getElementById('root').innerHTML=`<header class="top"><nav class="chips wrap" id="chips" aria-label="Песни сета"></nav><div class="head wrap"><h1 id="title"></h1><div class="meta" id="meta"></div></div></header><main class="wrap" id="main"></main>
+D.getElementById('root').innerHTML=`<header class="top"><nav class="sets wrap" id="sets" aria-label="Сеты"></nav><nav class="chips wrap" id="chips" aria-label="Песни сета"></nav><div class="head wrap"><h1 id="title"></h1><div class="meta" id="meta"></div></div></header><main class="wrap" id="main"></main>
 <footer class="bar"><div class="wrap">
 <div class="grp"><button id="prev" class="big" aria-label="Предыдущая песня">←</button><button id="next" class="big pri" aria-label="Следующая песня">След. →</button></div>
 <div class="grp" aria-label="Размер шрифта"><button id="fsm" aria-label="Мельче">A−</button><button id="fsp" aria-label="Крупнее">A+</button></div>
@@ -136,18 +152,20 @@ D.getElementById('root').innerHTML=`<header class="top"><nav class="chips wrap" 
 <button id="cols" class="hide-s">2 колонки</button><span class="sp"></span>
 <button id="file">Копия</button><button id="edit">Править</button></div></footer>`;
 
-const song=()=>state.songs[cur];
+const song=()=>SG()[cur];
 function render(){
   const s=song();D.documentElement.style.setProperty('--fs',fs+'px');
-  $('#chips').innerHTML=state.songs.map((x,i)=>`<button class="chip" data-i="${i}" aria-current="${i===cur&&view!=='file'}"><b>${i+1}</b>${esc(x.title||'Без названия')}</button>`).join('')+'<button class="chip add" id="add">+ песня</button>';
+  $('#sets').innerHTML=state.sets.map((x,i)=>`<button class="set" data-s="${i}" aria-current="${i===cs}">${esc(x.name||'Без названия')}<small>${x.songs.length}</small></button>`).join('')+`<button class="set tool" id="setv">${view==='set'?'Закрыть':'Порядок и название'}</button><button class="set tool" id="addset">+ сет</button>`;
+  $('#chips').innerHTML=SG().map((x,i)=>`<button class="chip" data-i="${i}" aria-current="${i===cur&&view!=='file'&&view!=='set'}"><b>${i+1}</b>${esc(x.title||'Без названия')}</button>`).join('')+'<button class="chip add" id="add">+ песня</button>';
   const busy=view!=='song';
   for(const id of['fsm','fsp','trm','trp','cols'])$('#'+id).disabled=busy;
-  $('#prev').disabled=busy||cur<=0;$('#next').disabled=busy||cur>=state.songs.length-1;
+  $('#prev').disabled=busy||cur<=0;$('#next').disabled=busy||cur>=SG().length-1;
   $('#cols').textContent=cols===2?'1 колонка':'2 колонки';
-  $('#edit').textContent=view==='edit'?'Закрыть':'Править';$('#edit').disabled=view==='file'||!s;
+  $('#edit').textContent=view==='edit'?'Закрыть':'Править';$('#edit').disabled=view==='file'||view==='set'||!s;
   $('#file').textContent=view==='file'?'Закрыть':'Копия';$('#file').classList.toggle('on-btn',!backedUp&&view!=='file');
   if(view==='file')return renderFile();
-  if(!s){$('#title').textContent='Сет пустой';$('#meta').innerHTML='';$('#main').innerHTML='<p class="empty">Нажми «+ песня» сверху, чтобы добавить первую.</p>';return}
+  if(view==='set')return renderSet();
+  if(!s){$('#title').textContent='Сет «'+(SET().name||'')+'» пустой';$('#meta').innerHTML='';$('#main').innerHTML='<p class="empty">Нажми «+ песня» сверху, чтобы добавить первую, или «Порядок и название», чтобы вписать сразу список песен.</p>';return}
   $('#title').textContent=s.title||'Без названия';
   const n=s.transpose|0;NOTES=spell(s.key,n);
   $('#meta').innerHTML=[s.key?`<span>${esc(s.key)}</span>`:'',s.bpm?`<span>${esc(s.bpm)} bpm</span>`:'',n?`<span class="tr">транспонировано ${n>0?'+':''}${n}</span>`:'',msg?`<button class="status${/НЕ |не /.test(msg)?' warn':''}" id="st">${esc(msg)}</button>`:''].join('');
@@ -161,6 +179,7 @@ function renderEd(){const s=song(),f=restored&&restored.id===s.id?restored:s;
 ${canStore?'':'<p class="alarm">Этот браузер не даёт ничего запоминать: после закрытия правка пропадёт. Открой шпаргалку с иконки на экране «Домой» или в Safari.</p>'}
 ${f!==s?'<p class="ok">Восстановил правку, которую ты не успел сохранить. Проверь и нажми «Сохранить».</p>':''}
 <div class="row"><label>Название<input id="f-title" value="${esc(f.title)}"></label><label>Тональность, строй<input id="f-key" value="${esc(f.key)}" placeholder="Am"></label><label>Темп<input id="f-bpm" inputmode="numeric" value="${esc(f.bpm)}" placeholder="120"></label></div>
+${state.sets.length>1?`<label>Сет<select id="f-set">${state.sets.map((x,i)=>`<option value="${i}"${i===cs?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}
 <label>Аккорды и текст<textarea id="f-text" spellcheck="false" autocapitalize="off" autocorrect="off">${esc(f.text)}</textarea></label>
 <details class="help"><summary>Как писать</summary><ul>
 <li>Скопируй песню с аккордами с <a href="https://amdm.ru/search/?q=${encodeURIComponent((s.title||''))}" target="_blank" rel="noopener">amdm.ru</a> и вставь сюда. Строки из одних аккордов сами станут красными, текст под ними останется как есть.</li>
@@ -169,29 +188,41 @@ ${f!==s?'<p class="ok">Восстановил правку, которую ты 
 <li>Повторы и такты можно писать прямо в строке аккордов: <code>| Am | F | C | G | ×2</code>.</li>
 <li>Всё, что ты печатаешь, сразу запоминается, даже если не успел нажать «Сохранить».</li></ul></details>
 <div class="acts"><button type="submit" class="pri">Сохранить</button><button type="button" id="cancel">Отмена</button><span class="sp"></span>
-<button type="button" id="up" ${cur===0?'disabled':''}>Раньше в сете</button><button type="button" id="down" ${cur>=state.songs.length-1?'disabled':''}>Позже в сете</button><button type="button" id="del" class="danger">Удалить песню</button></div></form>`;}
+<button type="button" id="up" ${cur===0?'disabled':''}>Раньше в сете</button><button type="button" id="down" ${cur>=SG().length-1?'disabled':''}>Позже в сете</button><button type="button" id="del" class="danger">Удалить песню</button></div></form>`;}
+function renderSet(){const st=SET(),L=SG();
+  $('#title').textContent='Сет «'+(st.name||'')+'»';$('#meta').innerHTML=msg?`<span>${esc(msg)}</span>`:'';
+  $('#main').innerHTML=`<form class="ed" id="setf">
+<div class="acts" style="align-items:end"><label style="flex:1 1 260px">Название сета<input id="s-name" value="${esc(st.name)}"></label><button type="submit" class="pri">Сохранить название</button></div>
+<h2>Порядок песен</h2>
+${L.length?`<ol class="list">${L.map((x,i)=>`<li><span><b>${i+1}</b>${esc(x.title||'Без названия')}</span><button type="button" data-up="${i}" aria-label="Выше" ${i===0?'disabled':''}>↑</button><button type="button" data-dn="${i}" aria-label="Ниже" ${i===L.length-1?'disabled':''}>↓</button></li>`).join('')}</ol>`:'<p class="help">В сете пока нет песен.</p>'}
+<label>Добавить песни списком: одно название на строку, они встанут в конец сета<textarea id="s-list" style="min-height:8em" spellcheck="false"></textarea></label>
+<div class="acts"><button type="button" id="s-add">Добавить в сет</button><span class="sp"></span>
+<button type="button" id="s-left" ${cs===0?'disabled':''}>Сет левее</button><button type="button" id="s-right" ${cs>=state.sets.length-1?'disabled':''}>Сет правее</button>
+<button type="button" id="s-del" class="danger" ${state.sets.length<2?'disabled':''}>Удалить сет${L.length?' с '+L.length+' '+pls(L.length):''}</button></div>
+</form>`;}
 function renderFile(){
   $('#title').textContent='Копия песен';$('#meta').innerHTML='';
   const last=get('backupAt');
   $('#main').innerHTML=`<div class="ed">
-<p class="help">Все песни и правки хранятся на этом устройстве и работают без интернета. Когда закончишь править, сделай копию и сохрани её в «Файлы» или отправь себе: если что-то случится с iPad или браузером, из неё всё восстановится.</p>
+<p class="help">Копия сохраняет все сеты сразу. Все песни и правки хранятся на этом устройстве и работают без интернета. Когда закончишь править, сделай копию и сохрани её в «Файлы» или отправь себе: если что-то случится с iPad или браузером, из неё всё восстановится.</p>
 ${backedUp?`<p class="ok">${last?'Последняя копия: '+esc(last)+'. Новых правок после неё нет.':'Правок пока нет, копия не нужна.'}</p>`:'<p class="alarm">Есть правки, которых нет ни в одной копии.</p>'}
 <div class="acts"><button id="exp" class="pri">Сделать копию</button><button id="impb">Загрузить из копии</button><button id="pdf">PDF для печати</button></div>
 <input type="file" id="imp" accept=".html,.htm,.json,text/html,application/json" hidden>
-<div id="impbox">${pending?`<p class="ok">В копии ${pl(pending.songs.length)}: ${esc(pending.songs.map(x=>x.title).join(', '))}. Заменить ими всё, что сейчас здесь?</p><div class="acts"><button id="impyes" class="pri">Заменить</button><button id="impno">Не надо</button></div>`:''}</div>
+<div id="impbox">${pending?`<p class="ok">В копии: ${esc(pending.sets.map(x=>'«'+x.name+'» ('+pl(x.songs.length)+')').join(', '))}.</p><div class="acts"><button id="impset" class="pri">Обновить только ${pending.sets.length>1?'эти сеты':'этот сет'}, остальные оставить</button><button id="impyes">Заменить всё</button><button id="impno">Не надо</button></div>`:''}</div>
 ${msg?`<p class="help">${esc(msg)}</p>`:''}
 </div>`;}
 
 /* storage */
-function save(text){state.savedAt=Date.now();backedUp=false;const ok=put('songs',JSON.stringify(state));put('cur',cur);
+function save(text){state.savedAt=Date.now();backedUp=false;const ok=put('songs',JSON.stringify(state));put('cur',cur);put('set',cs);
   msg=ok?(text||'Сохранено на этом устройстве'):'НЕ сохранено: браузер не даёт ничего запоминать';
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   render()}
-function go(i){if(i<0||i>=state.songs.length)return;cur=i;put('cur',cur);msg='';render();scrollTo(0,0)}
-function saveForm(){const s=song();if($('#ed')&&s){s.title=$('#f-title').value.trim();s.key=$('#f-key').value.trim();s.bpm=$('#f-bpm').value.trim();s.text=$('#f-text').value}del('form');restored=null}
+function go(i){if(i<0||i>=SG().length)return;cur=i;put('cur',cur);msg='';render();scrollTo(0,0)}
+function saveForm(){const s=song();if($('#ed')&&s){s.title=$('#f-title').value.trim();s.key=$('#f-key').value.trim();s.bpm=$('#f-bpm').value.trim();s.text=$('#f-text').value;const to=$('#f-set')?+$('#f-set').value:cs;if(to!==cs&&state.sets[to]){SG().splice(cur,1);state.sets[to].songs.push(s);cur=Math.max(0,Math.min(cur,SG().length-1));msg='Песня перенесена в сет «'+state.sets[to].name+'»'}}del('form');restored=null}
+function pickSet(i){cs=i;cur=0;put('set',cs);put('cur',0);msg='';if(view==='edit')view='song';render();scrollTo(0,0)}
 
 /* copies */
-function staticAll(){const keep=NOTES,out=state.songs.map((s,i)=>{const n=s.transpose|0;NOTES=spell(s.key,n);return '<h1 class="wrap" style="padding-top:28px">'+(i+1)+'. '+esc(s.title)+'</h1><main class="wrap"><div class="sheet">'+sheet(s.text,n)+'</div></main>'}).join('');NOTES=keep;return out}
+function staticAll(){const keep=NOTES,out=state.sets.map(st=>'<h1 class="wrap" style="padding-top:36px;color:var(--chord)">Сет «'+esc(st.name)+'»</h1>'+st.songs.map((s,i)=>{const n=s.transpose|0;NOTES=spell(s.key,n);return '<h1 class="wrap" style="padding-top:28px">'+(i+1)+'. '+esc(s.title)+'</h1><main class="wrap"><div class="sheet">'+sheet(s.text,n)+'</div></main>'}).join('')).join('');NOTES=keep;return out}
 function buildDoc(){return '<!DOCTYPE html>\n<html lang="ru"><head>'+HEAD+'<style id="css">'+CSS+'</style></head><body><div id="root">'+staticAll()+'</div><script type="application/json" id="data">'+JSON.stringify(state).replace(/</g,'\\u003c')+'<\/script><script id="app">'+APP+'<\/script></body></html>'}
 function markBackup(){backedUp=true;put('backup',String(state.savedAt));put('backupAt',new Date().toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}));msg='Копия сделана';render()}
 async function exportCopy(){const name='Шпаргалки бас '+new Date().toLocaleDateString('ru-RU')+'.html',html=buildDoc();
@@ -200,17 +231,24 @@ async function exportCopy(){const name='Шпаргалки бас '+new Date().t
   try{const a=D.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=name;D.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);markBackup()}
   catch(e){msg='Копию сделать не вышло: '+(e&&e.message||e);render()}}
 function readCopy(file){const r=new FileReader();r.onload=()=>{const t=String(r.result||'');let obj=null;
-  try{const m=t.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/);obj=JSON.parse(m?m[1]:t)}catch(e){}
-  if(!obj||!Array.isArray(obj.songs)){pending=null;msg='В этом файле нет песен. Выбери копию, которую делал кнопкой «Сделать копию».'}else{pending=obj;msg=''}
+  try{const m=t.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/);obj=mig(JSON.parse(m?m[1]:t))}catch(e){}
+  if(!obj||!obj.sets.length){pending=null;msg='В этом файле нет песен. Выбери копию, которую делал кнопкой «Сделать копию».'}else{pending=obj;msg=''}
   render()};r.readAsText(file)}
 function buildPrint(){let p=D.getElementById('print');if(!p){p=D.createElement('div');p.id='print';D.body.appendChild(p)}
-  const keep=NOTES;p.innerHTML=state.songs.map((s,i)=>{const n=s.transpose|0;NOTES=spell(s.key,n);return '<article class="pg"><header class="ph"><h2>'+(i+1)+'. '+esc(s.title)+'</h2><span>'+esc(songMeta(s,n))+'</span></header><div class="sheet">'+sheet(s.text,n)+'</div></article>'}).join('');NOTES=keep}
+  const keep=NOTES;p.innerHTML=SG().map((s,i)=>{const n=s.transpose|0;NOTES=spell(s.key,n);return '<article class="pg"><header class="ph"><h2>'+(i+1)+'. '+esc(s.title)+'</h2><span>'+esc(songMeta(s,n))+'</span></header><div class="sheet">'+sheet(s.text,n)+'</div></article>'}).join('');NOTES=keep}
 addEventListener('beforeprint',buildPrint);
 
 /* events */
 D.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.id,s=song();
   if(b.dataset.i){if(view==='edit')return;view='song';go(+b.dataset.i);return}
-  if(id==='add'){state.songs.push({id:'s'+Date.now(),title:'Новая песня',key:'',bpm:'',transpose:0,text:''});cur=state.songs.length-1;view='edit';save('Песня добавлена');$('#f-title')?.select();return}
+  if(b.dataset.s){if(view==='edit')return;if(view==='file')view='song';pickSet(+b.dataset.s);return}
+  if(b.dataset.up||b.dataset.dn){const i=+(b.dataset.up||b.dataset.dn),j=i+(b.dataset.up?-1:1),L=SG();[L[i],L[j]]=[L[j],L[i]];cur=j;save('Порядок сохранён');return}
+  if(id==='setv'){if(view==='edit')return;view=view==='set'?'song':'set';msg='';render();scrollTo(0,0);return}
+  if(id==='addset'){if(view==='edit')return;state.sets.push({id:'set'+Date.now(),name:'Новый сет',songs:[]});cs=state.sets.length-1;cur=0;view='set';save('Сет добавлен, впиши название');$('#s-name')?.select();return}
+  if(id==='s-add'){const names=$('#s-list').value.split('\n').map(x=>x.replace(/^\s*\d+[.)]\s*/,'').trim()).filter(Boolean);if(!names.length)return;for(const n of names)SG().push({id:'s'+Date.now()+Math.random().toString(36).slice(2,6),title:n,key:'',bpm:'',transpose:0,text:''});save('Добавлено: '+pl(names.length));return}
+  if(id==='s-left'||id==='s-right'){const j=cs+(id==='s-left'?-1:1);[state.sets[cs],state.sets[j]]=[state.sets[j],state.sets[cs]];cs=j;save('Порядок сетов сохранён');return}
+  if(id==='s-del'){if(b.dataset.sure){state.sets.splice(cs,1);cs=Math.max(0,cs-1);cur=0;view='song';save('Сет удалён')}else{b.dataset.sure=1;b.textContent='Точно удалить сет со всеми песнями? Нажми ещё раз';setTimeout(()=>{if(b.isConnected)render()},4000)}return}
+  if(id==='add'){SG().push({id:'s'+Date.now(),title:'Новая песня',key:'',bpm:'',transpose:0,text:''});cur=SG().length-1;view='edit';save('Песня добавлена');$('#f-title')?.select();return}
   if(id==='prev')go(cur-1);if(id==='next')go(cur+1);
   if(id==='fsm'||id==='fsp'){fs=Math.max(13,Math.min(44,fs+(id==='fsp'?2:-2)));put('fs',fs);render()}
   if(id==='cols'){cols=cols===2?1:2;put('cols',cols);render()}
@@ -219,17 +257,18 @@ D.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
   if(id==='cancel'){del('form');restored=null;view='song';msg='';render()}
   if(id==='file'){view=view==='file'?'song':'file';msg='';pending=null;render();scrollTo(0,0)}
   if(id==='st'&&!backedUp){view='file';msg='';render()}
-  if(id==='up'||id==='down'){saveForm();const j=cur+(id==='up'?-1:1);[state.songs[cur],state.songs[j]]=[state.songs[j],state.songs[cur]];cur=j;save('Порядок сохранён')}
-  if(id==='del'){if(b.dataset.sure){del('form');restored=null;state.songs.splice(cur,1);cur=Math.max(0,cur-1);view='song';save('Песня удалена')}else{b.dataset.sure=1;b.textContent='Точно удалить? Нажми ещё раз';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Удалить песню'}},4000)}}
+  if(id==='up'||id==='down'){saveForm();const j=cur+(id==='up'?-1:1);const L=SG();[L[cur],L[j]]=[L[j],L[cur]];cur=j;save('Порядок сохранён')}
+  if(id==='del'){if(b.dataset.sure){del('form');restored=null;SG().splice(cur,1);cur=Math.max(0,cur-1);view='song';save('Песня удалена')}else{b.dataset.sure=1;b.textContent='Точно удалить? Нажми ещё раз';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Удалить песню'}},4000)}}
   if(id==='exp')exportCopy();
   if(id==='impb')$('#imp').click();
-  if(id==='impyes'&&pending){state=pending;pending=null;cur=0;view='song';save('Песни загружены из копии');markBackup()}
+  if(id==='impset'&&pending){let first=-1;for(const p of pending.sets){const i=state.sets.findIndex(x=>(x.name||'').trim().toLowerCase()===(p.name||'').trim().toLowerCase());if(i>=0){state.sets[i]=p;if(first<0)first=i}else{state.sets.push(p);if(first<0)first=state.sets.length-1}}pending=null;cs=Math.max(0,first);cur=0;view='song';save('Сет обновлён из копии')}
+  if(id==='impyes'&&pending){state=pending;pending=null;cs=0;cur=0;view='song';save('Песни загружены из копии');markBackup()}
   if(id==='impno'){pending=null;msg='';render()}
   if(id==='pdf'){buildPrint();setTimeout(()=>{try{print()}catch(er){msg='Печать здесь не открылась';render()}},60)}
 });
 D.addEventListener('change',e=>{if(e.target.id==='imp'&&e.target.files&&e.target.files[0])readCopy(e.target.files[0])});
-D.addEventListener('submit',e=>{e.preventDefault();saveForm();view='song';save();scrollTo(0,0)});
-let tmr=0;D.addEventListener('input',e=>{if(!e.target.closest('#ed'))return;clearTimeout(tmr);tmr=setTimeout(()=>{const s=song();if(!s||!$('#f-text'))return;put('form',JSON.stringify({id:s.id,title:$('#f-title').value,key:$('#f-key').value,bpm:$('#f-bpm').value,text:$('#f-text').value}))},400)});
+D.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='setf'){SET().name=$('#s-name').value.trim()||'Без названия';save('Название сохранено');return}const had=msg;msg='';saveForm();view='song';save(msg||undefined);scrollTo(0,0)});
+let tmr=0;D.addEventListener('input',e=>{if(!e.target.closest('#ed')||e.target.id==='f-set')return;clearTimeout(tmr);tmr=setTimeout(()=>{const s=song();if(!s||!$('#f-text'))return;put('form',JSON.stringify({id:s.id,title:$('#f-title').value,key:$('#f-key').value,bpm:$('#f-bpm').value,text:$('#f-text').value}))},400)});
 D.addEventListener('keydown',e=>{if(view!=='song'||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key,step=innerHeight*.7;
   if(k==='ArrowRight'){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'){e.preventDefault();go(cur-1)}
   else if(k==='PageDown'||k===' '){e.preventDefault();if(innerHeight+scrollY>=D.documentElement.scrollHeight-4)go(cur+1);else scrollBy({top:step,behavior:'smooth'})}
@@ -239,7 +278,7 @@ D.addEventListener('keydown',e=>{if(view!=='song'||/INPUT|TEXTAREA/.test(e.targe
 let wl=null;async function wake(){if(wl||!('wakeLock' in navigator)||D.visibilityState!=='visible')return;try{wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}catch(e){}}
 D.addEventListener('pointerdown',wake);D.addEventListener('visibilitychange',wake);
 
-if(restored){const i=state.songs.findIndex(x=>x.id===restored.id);if(i>=0){cur=i;view='edit'}else{del('form');restored=null}}
+if(restored){let f=false;state.sets.forEach((st,k)=>{const i=st.songs.findIndex(x=>x.id===restored.id);if(i>=0&&!f){f=true;cs=k;cur=i;view='edit'}});if(!f){del('form');restored=null}}
 render();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
